@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Debug BLIS",
+            "request": "launch",
+            "mainClass": "com.blis.BlisApplication",
+            "projectName": "library-management",
+            "env": {
+                "SPRING_PROFILES_ACTIVE": "default"
+            }
+        },
+        {
+            "type": "java",
+            "name": "Attach to BLIS",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 5005
+        }
+    ]
+}

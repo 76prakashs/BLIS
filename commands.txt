@@ -1,0 +1,159 @@
+cd backend && start /B mvn spring-boot:run
+cd backend
+Start-Process mvn -ArgumentList "spring-boot:run -Dspring-boot.run.jvmArguments=""-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005""" -NoNewWindow
+
+--POWER SHELL--
+cd backend && start mvn spring-boot:run "-Dspring-boot.run.jvmArguments=-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5005"
+-- --
+netstat -ano | findstr :8083
+netstat -ano | findstr "8083\|5005"
+tasklist | findstr java
+
+taskkill /F /PID 8920
+taskkill /F /IM java.exe
+taskkill /F /FI "WINDOWTITLE eq java*"
+
+
+--new token--
+eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODk3MzQxNiwiZXhwIjoxNzU5MDA5NDE2fQ.aiqJIuNoOcQVj9v3tvds31wpkkhsRIKbJe8p99om46w
+-- ---
+
+REM Book 1 - Manning
+curl -X POST "http://localhost:8083/api/books" -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODk2ODM4OCwiZXhwIjoxNzU5MDA0Mzg4fQ.aQ0lTXxkEmVWpw7Bj9KVb_7iQtmgfBWm7LkbCBWb3No" -d "{\"title\":\"Learning Spring Boot 3.0\",\"authName\":\"Greg L. Turnquist\",\"authInfo\":\"Spring Developer Advocate at VMware\",\"catName\":\"Programming\",\"catDesc\":\"Spring Boot Development\",\"publisherId\":1}"
+
+REM Book 2 - Manning
+curl -X POST "http://localhost:8083/api/books" -H "Content-Type: application/json" -H "Authorization: Bearer YOUR_NEW_TOKEN" -d "{\"title\":\"Cloud Native Java\",\"authName\":\"Josh Long\",\"authInfo\":\"Spring Developer Advocate\",\"catName\":\"Cloud Computing\",\"catDesc\":\"Java Development in Cloud\",\"publisherId\":1}"
+
+REM Book 3 - PacktPub
+curl -X POST "http://localhost:8083/api/books" -H "Content-Type: application/json" -H "Authorization: Bearer YOUR_NEW_TOKEN" -d "{\"title\":\"React Quickly\",\"authName\":\"Azat Mardan\",\"authInfo\":\"JavaScript and Node.js expert\",\"catName\":\"Web Development\",\"catDesc\":\"Modern React Programming\",\"publisherId\":3}"
+
+REM Book 4 - PacktPub
+curl -X POST "http://localhost:8083/api/books" -H "Content-Type: application/json" -H "Authorization: Bearer YOUR_NEW_TOKEN" -d "{\"title\":\"Python Data Science Handbook\",\"authName\":\"Jake VanderPlas\",\"authInfo\":\"Astronomer and Data Scientist\",\"catName\":\"Data Science\",\"catDesc\":\"Python for Data Analysis\",\"publisherId\":3}"
+
+REM Book 5 - Tech Publications
+curl -X POST "http://localhost:8083/api/books" -H "Content-Type: application/json" -H "Authorization: Bearer YOUR_NEW_TOKEN" -d "{\"title\":\"Design Patterns\",\"authName\":\"Gang of Four\",\"authInfo\":\"Software Engineering Experts\",\"catName\":\"Software Design\",\"catDesc\":\"Classic Design Patterns\",\"publisherId\":2}"
+
+REM Book 6 - Manning
+curl -X POST "http://localhost:8083/api/books" -H "Content-Type: application/json" -H "Authorization: Bearer YOUR_NEW_TOKEN" -d "{\"title\":\"GraphQL in Action\",\"authName\":\"Samer Buna\",\"authInfo\":\"GraphQL Expert\",\"catName\":\"Web Development\",\"catDesc\":\"Modern API Development\",\"publisherId\":1}"
+
+REM Book 7 - PacktPub
+curl -X POST "http://localhost:8083/api/books" -H "Content-Type: application/json" -H "Authorization: Bearer YOUR_NEW_TOKEN" -d "{\"title\":\"Machine Learning with TensorFlow\",\"authName\":\"Chris Mattmann\",\"authInfo\":\"AI Researcher\",\"catName\":\"Machine Learning\",\"catDesc\":\"Deep Learning and AI\",\"publisherId\":3}"
+
+REM Book 8 - Tech Publications
+curl -X POST "http://localhost:8083/api/books" -H "Content-Type: application/json" -H "Authorization: Bearer YOUR_NEW_TOKEN" -d "{\"title\":\"Advanced Java Programming\",\"authName\":\"James Gosling\",\"authInfo\":\"Creator of Java\",\"catName\":\"Programming\",\"catDesc\":\"Advanced Java Concepts\",\"publisherId\":2}"
+
+REM Book 9 - Manning
+curl -X POST "http://localhost:8083/api/books" -H "Content-Type: application/json" -H "Authorization: Bearer YOUR_NEW_TOKEN" -d "{\"title\":\"Kubernetes in Action\",\"authName\":\"Marko Luksa\",\"authInfo\":\"Kubernetes Expert\",\"catName\":\"DevOps\",\"catDesc\":\"Container Orchestration\",\"publisherId\":1}"
+
+REM Book 10 - PacktPub
+curl -X POST "http://localhost:8083/api/books" -H "Content-Type: application/json" -H "Authorization: Bearer YOUR_NEW_TOKEN" -d "{\"title\":\"Angular Development\",\"authName\":\"Asim Hussain\",\"authInfo\":\"Google Developer Expert\",\"catName\":\"Web Development\",\"catDesc\":\"Modern Angular Development\",\"publisherId\":3}"
+
+curl -X POST http://localhost:8083/api/users/login -H "Content-Type: application/json" -d "{\"contactDetails\":\"admin@blis.com\",\"password\":\"admin123\"}"
+
+curl -X POST "http://localhost:8083/api/borrowings/1/return?staffId=1" -H "Content-Type: application/json"
+
+curl -X GET http://localhost:8083/api/users -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODI5MDc5NiwiZXhwIjoxNzU4MzI2Nzk2fQ.9a-4c8op07XMwINRBHO5uKkEStGXgRfmda_QoQPz1b0"
+
+D:\AllVSWorkspaces\BLIS>curl -X GET http://localhost:8083/api/users -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODE5Mjg4NCwiZXhwIjoxNzU4MjI4ODg0fQ.H9ajTgZpTeQxEteDldLg7URUZdtKB1gC7ciP8c-GbNs"
+[{"id":1,"name":"System Admin","age":30,"contactDetails":"admin@blis.com","role":"ADMIN","active":true,"totalBorrowings":0,"currentBorrowings":0,"overdueBorrowings":0},{"id":2,"name":"John Staff","age":25,"contactDetails":"staff@blis.com","role":"STAFF","active":true,"totalBorrowings":0,"currentBorrowings":0,"overdueBorrowings":0},{"id":3,"name":"Alice Reader","age":22,"contactDetails":"alice@email.com","role":"BORROWER","active":true,"totalBorrowings":0,"currentBorrowings":0,"overdueBorrowings":0},{"id":4,"name":"Bob Reader","age":28,"contactDetails":"bob@email.com","role":"BORROWER","active":true,"totalBorrowings":0,"currentBorrowings":0,"overdueBorrowings":0}]       
+D:\AllVSWorkspaces\BLIS>
+
+curl -X GET http://localhost:8083/api/publishers -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODE5Mjg4NCwiZXhwIjoxNzU4MjI4ODg0fQ.H9ajTgZpTeQxEteDldLg7URUZdtKB1gC7ciP8c-GbNs"
+
+curl -X PUT http://localhost:8083/api/publishers/1 -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODE5Mjg4NCwiZXhwIjoxNzU4MjI4ODg0fQ.H9ajTgZpTeQxEteDldLg7URUZdtKB1gC7ciP8c-GbNs" -H "Content-Type: application/json" -d "{\"name\":\"Tech Publications\",\"location\":\"123 Tech Street, Silicon Valley, CA\",\"contactDetails\":\"contact@techpub.com\",\"active\":true}"
+
+curl -X PUT http://localhost:8083/api/publishers/2 -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODE5Mjg4NCwiZXhwIjoxNzU4MjI4ODg0fQ.H9ajTgZpTeQxEteDldLg7URUZdtKB1gC7ciP8c-GbNs" -H "Content-Type: application/json" -d "{\"name\":\"Manning Publications\",\"location\":\"20 Baldwin Road, Shelter Island, NY 11964\",\"contactDetails\":\"support@manning.com\",\"active\":true}"
+
+curl -X POST http://localhost:8083/api/publishers -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODE5Mjg4NCwiZXhwIjoxNzU4MjI4ODg0fQ.H9ajTgZpTeQxEteDldLg7URUZdtKB1gC7ciP8c-GbNs" -H "Content-Type: application/json" -d "{\"name\":\"PacktPub\",\"location\":\"Birmingham, UK\",\"contactDetails\":\"contact@packtpub.com\",\"active\":true}"
+
+curl -X POST http://localhost:8083/api/publishers -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODIwMzQ0NiwiZXhwIjoxNzU4MjM5NDQ2fQ.S7ul4NoXCOO3YxV5R7GJ2TLB2FxcPvuNJMVQM6MSc3I" -H "Content-Type: application/json" -d "{\"name\":\"Oreilly\",\"location\":\"California, US\",\"contactDetails\":\"contact@oreilly.com\",\"active\":true}"
+
+curl -X GET http://localhost:8083/api/publishers -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODE5Mjg4NCwiZXhwIjoxNzU4MjI4ODg0fQ.H9ajTgZpTeQxEteDldLg7URUZdtKB1gC7ciP8c-GbNs"
+
+curl -X POST http://localhost:8083/api/publishers -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODIxODE3NiwiZXhwIjoxNzU4MjU0MTc2fQ.buX_QsVQzF0HRqRg9Rd0BAgdATS4ooacxtapWFVzjV8" -d "{\"name\":\"Penguin Books\",\"contactDetails\":\"contact@penguin.com\",\"location\":\"New York\"}"
+
+D:\AllVSWorkspaces\BLIS>curl -X GET http://localhost:8083/api/publishers -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODE5Mjg4NCwiZXhwIjoxNzU4MjI4ODg0fQ.H9ajTgZpTeQxEteDldLg7URUZdtKB1gC7ciP8c-GbNs"
+[{"id":1,"name":"Tech Publications","location":"123 Tech Street, Silicon Valley, CA","contactDetails":"contact@techpub.com","active":true,"totalBooks":2},{"id":2,"name":"Manning Publications","location":"20 Baldwin Road, Shelter Island, NY 11964","contactDetails":"support@manning.com","active":true,"totalBooks":3},{"id":3,"name":"Literary Classics","location":null,"contactDetails":null,"active":true,"totalBooks":2},{"id":4,"name":"PacktPub","location":"Birmingham, UK","contactDetails":"contact@packtpub.com","active":true,"totalBooks":0}]
+D:\AllVSWorkspaces\BLIS>
+
+
+curl -X PUT http://localhost:8083/api/books/1 -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODE5Mjg4NCwiZXhwIjoxNzU4MjI4ODg0fQ.H9ajTgZpTeQxEteDldLg7URUZdtKB1gC7ciP8c-GbNs" -H "Content-Type: application/json" -d "{\"title\":\"Effective Java\",\"catName\":\"Programming\",\"catDesc\":\"Best practices for the Java platform\",\"authName\":\"Joshua Bloch\",\"authInfo\":\"Former Chief Java Architect at Google, led the design and implementation of numerous Java platform features\",\"publisherName\":\"Tech Publications\",\"available\":true,\"active\":true}"
+
+
+D:\AllVSWorkspaces\BLIS>curl -X POST http://localhost:8083/api/users -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODE5NzA5MSwiZXhwIjoxNzU4MjMzMDkxfQ.PklU844xcgaQfeS1l0sDS_qB79pad1czKnLlx5Gxf_k" -H "Content-Type: application/json" -d "{\"name\":\"Charlie Reader\",\"age\":24,\"contactDetails\":\"charlie@email.com\",\"password\":\"charlie123\",\"role\":\"BORROWER\",\"active\":true}"
+
+D:\AllVSWorkspaces\BLIS>curl -X POST http://localhost:8083/api/users -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODE5ODU5OSwiZXhwIjoxNzU4MjM0NTk5fQ.v-e4QcagL5EIISVsT2rVGDql82uuSrtChEY3dBjZCl4" -H "Content-Type: application/json" -d "{\"name\":\"David Reader\",\"age\":24,\"contactDetails\":\"david@email.com\",\"password\":\"david123\",\"role\":\"BORROWER\",\"active\":true}"
+
+curl -X POST http://localhost:8083/api/users -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODIxODE3NiwiZXhwIjoxNzU4MjU0MTc2fQ.buX_QsVQzF0HRqRg9Rd0BAgdATS4ooacxtapWFVzjV8" -d "{\"name\":\"John Smith\",\"age\":28,\"contactDetails\":\"john.smith@example.com\",\"password\":\"pass123\",\"role\":\"BORROWER\"}"
+
+curl -X POST http://localhost:8083/api/users -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODIxODE3NiwiZXhwIjoxNzU4MjU0MTc2fQ.buX_QsVQzF0HRqRg9Rd0BAgdATS4ooacxtapWFVzjV8" -d "{\"name\":\"Sumant K\",\"age\":28,\"contactDetails\":\"sumant@example.com\",\"password\":\"passMy@123\",\"role\":\"BORROWER\"}"
+
+curl -X POST http://localhost:8083/api/users -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODIyMTYyOCwiZXhwIjoxNzU4MjU3NjI4fQ.6U1SdVQoHVASfQVOdMRcHMJE4196nbaO-pa9IBx9vIw" -d "{\"name\":\"Sushil Dicholkar\",\"age\":28,\"contactDetails\":\"suhsil@example.com\",\"password\":\"passMy@123\",\"role\":\"BORROWER\"}"
+
+curl -X POST http://localhost:8083/api/users -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODI4Mjg1NywiZXhwIjoxNzU4MzE4ODU3fQ.JfMnC6ZqcLYy0UN-ZHgskogLwNiDJbEcopxZZ3KpDZM" -d "{\"name\":\"Prakash S\",\"age\":25,\"contactDetails\":\"prakash@example.com\",\"password\":\"passMy@123\",\"role\":\"BORROWER\"}"
+
+curl -X PUT "http://localhost:8083/api/users/3" -H "Content-Type: application/json" -H "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiQURNSU4iLCJzdWIiOiJhZG1pbkBibGlzLmNvbSIsImlhdCI6MTc1ODI5MTI5OSwiZXhwIjoxNzU4MzI3Mjk5fQ.t1J_heAZ97-x3Tjt24x9cbrloOE2DN2dmsLfEEz6Am8" -d "{\"name\":\"Alice Staff\",\"age\":26,\"contactDetails\":\"alice@blis.com\",\"password\":\"myNewpass@123\",\"role\":\"STAFF\",\"active\":true}"
+
+
+Hibernate:
+    alter table borrowings
+       modify column due_date  datetime(6) not null
+Hibernate: 
+    alter table borrowings
+       modify column return_date  datetime(6)
+Hibernate: 
+    alter table users
+       modify column role  enum ('ADMIN','BORROWER','STAFF') not null
+Hibernate: 
+    alter table borrowings
+       add constraint FKaexiaowfdka601ns4qv7pu0re
+       foreign key (user_id)
+       references users (id)
+2025-09-18T17:20:58.066+05:30  WARN 16560 --- [           main] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "
+    alter table borrowings
+       add constraint FKaexiaowfdka601ns4qv7pu0re
+       foreign key (user_id)
+       references users (id)" via JDBC [Cannot add or update a child row: a foreign key constraint fails (`blisdb`.`#sql-1b90_23c`, CONSTRAINT `FKaexiaowfdka601ns4qv7pu0re` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`))]  
+
+org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "
+    alter table borrowings
+       add constraint FKaexiaowfdka601ns4qv7pu0re
+       foreign key (user_id)
+       references users (id)" via JDBC [Cannot add or update a child row: a foreign key constraint fails (`blisdb`.`#sql-1b90_23c`, CONSTRAINT `FKaexiaowfdka601ns4qv7pu0re` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`))]  
+
+
+yesterday I was experiencing issues that execution does not reach the below method which I commented and rewrote by changing its return type to just UserResponseDTO. Now the execution is reaching the break points and executed one by one. both commented code and the code that is in current build I m pasting below. what was the problem in commented method, is the problem due to method signature?
+/*@PostMapping
+    public ResponseEntity<?> createUser(@Valid @RequestBody CreateUserRequestDTO dto) {
+        try {
+            System.out.println("==== Creating new user ====");
+            System.out.println("Received DTO: " + dto);
+            User user = userMapper.toEntity(dto);
+            System.out.println("Mapped to entity: " + user);
+            User createdUser = userService.createUser(user);
+            System.out.println("Created user: " + createdUser);
+            return ResponseEntity.ok(userMapper.toDTO(createdUser));
+        } catch (Exception e) {
+            System.out.println("Error creating user: " + e.getMessage());
+            e.printStackTrace();
+            return ResponseEntity.internalServerError().body("Error creating user: " + e.getMessage());
+        }
+    }*/
+
+    @PostMapping
+    public UserResponseDTO createUser(@Valid @RequestBody CreateUserRequestDTO dto) throws ResponseStatusException{
+        try {
+            //System.out.println("==== Creating new user ====");
+            System.out.println("Received DTO: " + dto);
+            User user = userMapper.toEntity(dto);
+            System.out.println("Mapped to entity: " + user);
+            User createdUser = userService.createUser(user);
+            System.out.println("Created user: " + createdUser);
+            return userMapper.toDTO(createdUser);
+        } catch (Exception e) {
+            System.out.println("Error creating user: " + e.getMessage());
+            e.printStackTrace();
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error creating user: " + e.getMessage());
+        }
+    }
+
